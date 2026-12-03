@@ -19,3 +19,24 @@ Authorized admin procedures:
 - Backups: provider retention and restore capabilities require verification. Deletion may persist in provider backups until expiration; restored data must have fulfilled deletion requests reapplied. No restore guarantee is asserted.
 
 Before rollback, retain the secured intake architecture. An old frontend posting directly to the leads table will no longer submit; use the current release or email fallback. Do not reopen anonymous table access to roll back cosmetic changes.
+
+## Stripe checkout
+
+The paid pilot uses Stripe hosted Checkout. The browser sends only a random request ID to `/api/checkout`; the server controls the Price ID, enables automatic tax and creates the Checkout Session with an idempotency key. Card details remain on Stripe's hosted page.
+
+Required Vercel environment variables:
+
+- `STRIPE_SECRET_KEY`: restricted to the intended Stripe account and environment
+- `STRIPE_PILOT_PRICE_ID`: the one time $750 USD Price for the production readiness pilot
+- `STRIPE_WEBHOOK_SECRET`: signing secret for the `/api/stripe-webhook` endpoint
+
+Configure the Stripe webhook destination as `https://www.vivco.co/api/stripe-webhook`. Subscribe to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `invoice.paid`, `invoice.payment_failed`, `credit_note.created` and `charge.refunded`. The endpoint verifies Stripe's signature against the raw request body and logs only event identifiers and types. Any future fulfillment or CRM action must be idempotent by Stripe event ID before it is added to the handler.
+
+Stripe Tax only collects in jurisdictions with an active registration. Confirm the product tax code and tax behavior in Stripe before enabling live payments. Stripe uses the account defaults when they are not set directly on the Product and Price.
+
+Official implementation references:
+
+- https://docs.stripe.com/checkout/quickstart
+- https://docs.stripe.com/webhooks/signature
+- https://docs.stripe.com/tax/checkout/page
+- https://docs.stripe.com/keys-best-practices
