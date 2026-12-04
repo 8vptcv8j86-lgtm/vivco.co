@@ -19,3 +19,9 @@ Authorized admin procedures:
 - Backups: provider retention and restore capabilities require verification. Deletion may persist in provider backups until expiration; restored data must have fulfilled deletion requests reapplied. No restore guarantee is asserted.
 
 Before rollback, retain the secured intake architecture. An old frontend posting directly to the leads table will no longer submit; use the current release or email fallback. Do not reopen anonymous table access to roll back cosmetic changes.
+
+## Stripe checkout
+
+The paid pilot uses a live Stripe-hosted Payment Link for a one-time $750 USD charge. The website links directly to Stripe, so payment details never touch VIVCO's servers. The live Stripe Product uses the consulting services tax code. Stripe Tax settings have VIVCO's St. Louis head office and default tax behavior configured.
+
+Stripe Tax collects only in jurisdictions with an active registration. No live tax registration is currently recorded, so the Payment Link does not enable automatic tax collection.
