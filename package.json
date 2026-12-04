@@ -1,15 +1,1 @@
-{
-  "name": "vivco-website",
-  "private": true,
-  "type": "module",
-  "engines": {
-    "node": "24.x"
-  },
-  "scripts": {
-    "test": "node --test tests/*.test.js",
-    "build": "node scripts/build.js"
-  },
-  "dependencies": {
-    "stripe": "^23.2.0"
-  }
-}
+{"name":"vivco-website","private":true,"type":"module","engines":{"node":"24.x"},"scripts":{"test":"node --test tests/*.test.js","build":"node scripts/build.js"}}
