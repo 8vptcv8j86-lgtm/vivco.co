@@ -1,21 +1,4 @@
 document.querySelectorAll('[data-role]').forEach(link => link.addEventListener('click', () => { document.getElementById('role').value = link.dataset.role; }));
-const checkoutButton=document.getElementById('checkoutButton');
-checkoutButton?.addEventListener('click',async()=>{
- const status=document.getElementById('checkoutStatus');
- let requestId;
- try{requestId=sessionStorage.getItem('vivcoCheckoutRequestId')||crypto.randomUUID();sessionStorage.setItem('vivcoCheckoutRequestId',requestId);}catch{requestId=crypto.randomUUID();}
- checkoutButton.disabled=true;checkoutButton.textContent='Opening secure checkout…';status.textContent='';
- try{
-  const response=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId})});
-  if(!response.ok)throw new Error('Checkout unavailable');
-  const data=await response.json();
-  if(!data.url)throw new Error('Checkout unavailable');
-  window.location.assign(data.url);
- }catch{
-  status.textContent='Secure checkout is temporarily unavailable. Please try again or email info@vivco.co.';
-  checkoutButton.disabled=false;checkoutButton.textContent='Start the $750 pilot';
- }
-});
 let pending=null;
 try{pending=JSON.parse(sessionStorage.getItem('vivcoPendingInquiry'));}catch{}
 document.getElementById('leadForm').addEventListener('submit', async function(event) {
