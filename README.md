@@ -22,21 +22,6 @@ Before rollback, retain the secured intake architecture. An old frontend posting
 
 ## Stripe checkout
 
-The paid pilot uses Stripe hosted Checkout. The browser sends only a random request ID to `/api/checkout`; the server controls the Price ID, enables automatic tax and creates the Checkout Session with an idempotency key. Card details remain on Stripe's hosted page.
+The paid pilot uses a live Stripe-hosted Payment Link for a one-time $750 USD charge. The website links directly to Stripe, so payment details never touch VIVCO's servers. The live Stripe Product uses the consulting services tax code. Stripe Tax settings have VIVCO's St. Louis head office and default tax behavior configured.
 
-Required Vercel environment variables:
-
-- `STRIPE_SECRET_KEY`: restricted to the intended Stripe account and environment
-- `STRIPE_PILOT_PRICE_ID`: the one time $750 USD Price for the production readiness pilot
-- `STRIPE_WEBHOOK_SECRET`: signing secret for the `/api/stripe-webhook` endpoint
-
-Configure the Stripe webhook destination as `https://www.vivco.co/api/stripe-webhook`. Subscribe to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `invoice.paid`, `invoice.payment_failed`, `credit_note.created` and `charge.refunded`. The endpoint verifies Stripe's signature against the raw request body and logs only event identifiers and types. Any future fulfillment or CRM action must be idempotent by Stripe event ID before it is added to the handler.
-
-Stripe Tax only collects in jurisdictions with an active registration. Confirm the product tax code and tax behavior in Stripe before enabling live payments. Stripe uses the account defaults when they are not set directly on the Product and Price.
-
-Official implementation references:
-
-- https://docs.stripe.com/checkout/quickstart
-- https://docs.stripe.com/webhooks/signature
-- https://docs.stripe.com/tax/checkout/page
-- https://docs.stripe.com/keys-best-practices
+Stripe Tax collects only in jurisdictions with an active registration. No live tax registration is currently recorded, so the Payment Link does not enable automatic tax collection.
