@@ -1,3 +1,13 @@
+# VIVCO website · Sites production source
+
+This branch mirrors the public site and its Worker. The live domains are https://www.vivco.co/ and https://vivco.co/. Publishing to GitHub does not update the live Sites project.
+
+Use Node 24 and `npm test`. The static check `npm run build` does not include server handlers. For a production build, use the authenticated Sites checkout with its existing untracked project-specific hosting manifest and pilot database binding. Run `node scripts/build-queued-intake.mjs` last. Publish the resulting Worker through Sites only. Never deploy the static output as a replacement.
+
+The beverage matching guide is served at `/caribbean-beverage-co-packer.html`. Keep the homepage links, canonical URL, Worker route table and sitemap in sync. Keep intake handlers and forms paired. The legacy Vercel configuration is retained for history and does not control Sites.
+
+## Legacy Vercel documentation
+
 # VIVCO website
 Partner manufacturing website for Vivco Caribbean Manufacturing, Inc.
 
